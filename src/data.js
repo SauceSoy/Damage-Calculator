@@ -413,8 +413,8 @@ var loomians = {
             attack: 106,
             defense: 90,
             attackR: 106,
-            defenseR: 75,
-            speed: 89
+            defenseR: 88,
+            speed: 101
         }
     },
  
@@ -1551,12 +1551,12 @@ var loomians = {
         weight: 166,
         height: 86,
         baseStats: {
-            hp: 88,
+            hp: 98,
             energy: 100,
             attack: 55,
             defense: 55,
-            attackR: 120,
-            defenseR: 101,
+            attackR: 125,
+            defenseR: 111,
             speed: 106
         }
     },
@@ -5449,11 +5449,11 @@ var loomians = {
         height: 49,
         baseStats: {
             hp: 145,
-            energy: 110,
-            attack: 35,
-            defense: 35,
+            energy: 95,
+            attack: 25,
+            defense: 50,
             attackR: 79,
-            defenseR: 118,
+            defenseR: 128,
             speed: 57
         }
     },
@@ -5500,8 +5500,8 @@ var loomians = {
         baseStats: {
             hp: 33,
             energy: 50,
-            attack: 35,
-            defense: 33,
+            attack: 33,
+            defense: 35,
             attackR: 37,
             defenseR: 63,
             speed: 52
@@ -5517,8 +5517,8 @@ var loomians = {
         baseStats: {
             hp: 51,
             energy: 62,
-            attack: 70,
-            defense: 45,
+            attack: 45,
+            defense: 70,
             attackR: 72,
             defenseR: 79,
             speed: 81
@@ -5533,8 +5533,8 @@ var loomians = {
         baseStats: {
             hp: 72,
             energy: 83,
-            attack: 96,
-            defense: 54,
+            attack: 54,
+            defense: 96,
             attackR: 99,
             defenseR: 100,
             speed: 105
@@ -5917,9 +5917,9 @@ var loomians = {
         baseStats: {
             hp: 74,
             energy: 96,
-            attack: 83,
+            attack: 93,
             defense: 140,
-            attackR: 49,
+            attackR: 39,
             defenseR: 76,
             speed: 91
         }
@@ -6299,11 +6299,11 @@ var loomians = {
         weight: 86,
         height: 92,
         baseStats: {
-            hp: 60,
+            hp: 90,
             energy: 90,
             attack: 120,
             defense: 75,
-            attackR: 90,
+            attackR: 60,
             defenseR: 90,
             speed: 90
         }
