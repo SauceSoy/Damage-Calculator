@@ -496,11 +496,11 @@ function toggleDarkMode() {
 function load() {
     loadDropdowns();
     if (document.cookie != "") {
-        let seenChangelongCookie = getCookie("changelog2").substring(11);
+        let seenChangelongCookie = getCookie("changelog1").substring(11);
         let darkModeCookie = getCookie("darkMode").substring(9);
         if (seenChangelongCookie != "true") {
             alert(changelog);
-            document.cookie = "changelog2=true";
+            document.cookie = "changelog1=true";
         }
         if (darkModeCookie == "true") {
             darkMode.click();
@@ -562,8 +562,8 @@ function saveCookie() {
     let encoded = pako.deflate(json, { to: "string" });
     localStorage.setItem("setData", btoa(encoded));
 
-    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
-    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
+    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
+    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
 
     if (darkMode.checked) {
         document.cookie = "darkMode=true; expires=Mon, 1 Jan 2028 12:00:00 UTC"
@@ -825,10 +825,10 @@ $(".dmg").change(function() {
         moveGroupObj.children(".move-hits").show();
         moveGroupObj.children(".swarm").hide();
         moveGroupObj.children(".snowball").hide();
-        if (move.name == "Winter's Fury") {
+        if (move.name == "Winter's Fury" || move.name == "Repeating Tune") {
             moveGroupObj.children(".move-hits").children(".fury").hide();
             moveGroupObj.children(".move-hits").children(".dart").hide();
-        } else if (move.name !=  "Dart Burst" && move.name != "Winter's Fury") {
+        } else if (move.name !=  "Dart Burst" && move.name != "Winter's Fury" && move.name != "Repeating Tune") {
             moveGroupObj.children(".move-hits").children(".fury").show();
             moveGroupObj.children(".move-hits").children(".dart").hide();
         } else if (move.name == "Dart Burst") {
@@ -836,7 +836,7 @@ $(".dmg").change(function() {
             moveGroupObj.children(".move-hits").children(".dart").show();
         }
         let loomi = $(this).closest(".loomian-info");
-        let moveHits = (loomi.find(".trait").val() == "Capoeira") ? 5 : 3;
+        let moveHits = (loomi.find(".trait").val() == "Capoeira") ? (move.name == "Dart Burst" ? 10 : 5) : 3;
         moveGroupObj.children(".move-hits").val(moveHits + " hits");
         if (move.name == "Pepper Burst" || move.name == "Double Beat" || move.name == "Rapid Fire" || move.name == "Double Whack" || move.name == "Double Sting" || move.name == "Metal Swipes" || move.name == "Ruthless Feast" || move.name == "Dual Frostblade" || move.name == "Double Swipe" || move.name == "Fusion Barrage") moveGroupObj.children(".move-hits").hide();
     } else if (move.name == "Expert Onslaught" || move.name == "Stampede") {
@@ -2941,6 +2941,8 @@ function detailedReport() {
     let tempDef = "";
     let firstLoom = loomians[pokeDropdown1.value.toLowerCase()];
     let secondLoom = loomians[pokeDropdown2.value.toLowerCase()];
+    let forms1 = document.getElementById("forms1");
+    let forms2 = document.getElementById("forms2");
     let level = level1.value;
     let hp;
     let atks = {melee: atk1, ranged: atkR1};
@@ -3007,6 +3009,8 @@ function detailedReport() {
         second = true;
         firstLoom = loomians[pokeDropdown2.value.toLowerCase()];
         secondLoom = loomians[pokeDropdown1.value.toLowerCase()];
+        forms1 = document.getElementById("forms2");
+    	forms2 = document.getElementById("forms1");
         level = level2.value;
         atks = {melee: atk2, ranged: atkR2};
         ice = iceTrap1.checked;
@@ -3025,6 +3029,8 @@ function detailedReport() {
         second = true;
         firstLoom = loomians[pokeDropdown2.value.toLowerCase()];
         secondLoom = loomians[pokeDropdown1.value.toLowerCase()];
+        forms1 = document.getElementById("forms2");
+    	forms2 = document.getElementById("forms1");
         level = level2.value;
         atks = {melee: atk2, ranged: atkR2};
         ice = iceTrap1.checked;
@@ -3043,6 +3049,8 @@ function detailedReport() {
         second = true;
         firstLoom = loomians[pokeDropdown2.value.toLowerCase()];
         secondLoom = loomians[pokeDropdown1.value.toLowerCase()];
+        forms1 = document.getElementById("forms2");
+    	forms2 = document.getElementById("forms1");
         level = level2.value;
         atks = {melee: atk2, ranged: atkR2};
         ice = iceTrap1.checked;
@@ -3061,6 +3069,8 @@ function detailedReport() {
         second = true;
         firstLoom = loomians[pokeDropdown2.value.toLowerCase()];
         secondLoom = loomians[pokeDropdown1.value.toLowerCase()];
+        forms1 = document.getElementById("forms2");
+    	forms2 = document.getElementById("forms1");
         level = level2.value;
         atks = {melee: atk2, ranged: atkR2};
         ice = iceTrap1.checked;
@@ -3075,12 +3085,18 @@ function detailedReport() {
         second = true;
         firstLoom = loomians[pokeDropdown2.value.toLowerCase()];
         secondLoom = loomians[pokeDropdown1.value.toLowerCase()];
+        forms1 = document.getElementById("forms2");
+    	forms2 = document.getElementById("forms1");
         level = level2.value;
         atks = {melee: atk2, ranged: atkR2};
         ice = iceTrap1.checked;
         halfIce = halfIce1.checked;
         barb = barbs[0];
     }
+    let firstName = firstLoom.name;
+    let secondName = secondLoom.name;
+    if (findFormList(forms1, firstName)) firstName = forms1.value;
+    if (findFormList(forms2, secondName)) secondName = forms2.value;
     let item = (second ? item1.value : item2.value);
     let playerItem = (second ? item2.value : item1.value);
     let ability = (second ? abilities.find((x) => x == abilityDropdown1.value) : abilities.find((x) => x == abilityDropdown2.value));
@@ -3407,8 +3423,8 @@ function detailedReport() {
     let possibleDmgStr = "Possible Damage Amounts: (" + displayDamage(possibleArray) + ")";
     let critStr = (((crit == true || (playerAbility == "Brutal Wrath" && (currStatus == "poisoned" || currStatus == "diseased")) || move.crit)) ? "Crit " : "");
 
-    let str = tempAtk + stuffUsed.item1 + stuffUsed.ability1 + statStr + " " + firstLoom.name + " " + critStr + move.name + stuffUsed.extra1 + " vs. " + (!second ? hpEV2.value : hpEV1.value) + " HP / " +
-        tempDef + stuffUsed.item2 + stuffUsed.ability2 + statStr2 + " " + secondLoom.name + stuffUsed.weather + ": " + possibleDmg2 + "-" + possibleDmg3 + " (" + lowerPercent + " - " + upperPercent + "%) -- ";
+    let str = tempAtk + stuffUsed.item1 + stuffUsed.ability1 + statStr + " " + firstName + " " + critStr + move.name + stuffUsed.extra1 + " vs. " + (!second ? hpEV2.value : hpEV1.value) + " HP / " +
+        tempDef + stuffUsed.item2 + stuffUsed.ability2 + statStr2 + " " + secondName + stuffUsed.weather + ": " + possibleDmg2 + "-" + possibleDmg3 + " (" + lowerPercent + " - " + upperPercent + "%) -- ";
 
     let hazardStr = adjustHP(firstLoom, secondLoom, hp, selfHP, item, ability, currStatus, second, turnCount, true)[1];
 
@@ -4476,6 +4492,7 @@ function getMultiplier(loom1, loom2, move, movePower, moveEnergy, crit, repeat, 
     }
     if (ability2 == "Gummy" && move.bomb) {
         multi *= 0;
+        immuneClause = true;
         stuffUsed.ability2 = ability2;
     }
 
@@ -4532,6 +4549,7 @@ function getMultiplier(loom1, loom2, move, movePower, moveEnergy, crit, repeat, 
         (ability2 == "Mesmerizing" && (move.priority || (ability1 == "Foresight" && tempType == "Mind" && stats1.hpPercent == 100) || (ability1 == "Wildfire" && tempType == "Fire" && stats1.hpPercent == 100) || (move.name == "Adaptive Assault" && tempType == "Simple"))) ||
         ((ability2 == "Fortissimo" || ability2 == "Reverberate") && move.sound)) {
         multi *= 0;
+    	immuneClause = true;
         stuffUsed.ability2 = ability2;
     }
     if (tempType != "Null" && itemB.includes(types[tempType.toLowerCase()].otherName.charAt(0).toUpperCase() + types[tempType.toLowerCase()].otherName.slice(1)) && itemB.includes("Pearl") && withoutSlapDown && !foulHit && ability1 != "Effulgent" && !(ability1 == "Puncture" & move.bite)) {
@@ -5108,7 +5126,7 @@ function adjustHP(loom1, loom2, hp1, hp2, item, ability, status, second = false,
 	        hazardString += "burn damage and ";
 	    }
 
-	    if (status == "freezing" && !loom2.types.includes("Ice") && ability != "One of Many") {
+	    if (status == "freezing" && !loom2.types.includes("Ice") && ability != "One of Many" && ability != "Toasty") {
 	        if (otherAbility == "Deep Frostbite") newHP += Math.floor(hp1 * 1 / 8);
 	        else newHP += Math.floor(hp1 * 1 / 16);
 	        hazardString += "frostbite damage and ";

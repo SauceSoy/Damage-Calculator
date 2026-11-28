@@ -6474,6 +6474,89 @@ var loomians = {
             speed: 113
         }
     },
+
+    mudmelo: {
+        name: "Mudmelo",
+        types: ["Earth"],
+        weight: 1,
+        height: 8,
+        finalEvo: false,
+        baseStats: {
+            hp: 32,
+            energy: 50,
+            attack: 50,
+            defense: 74,
+            attackR: 25,
+            defenseR: 58,
+            speed: 50
+        }
+    },
+
+    chocolotl: {
+        name: "Chocolotl",
+        types: ["Earth"],
+        weight: 7,
+        height: 30,
+        finalEvo: false,
+        baseStats: {
+            hp: 69,
+            energy: 70,
+            attack: 71,
+            defense: 99,
+            attackR: 41,
+            defenseR: 74,
+            speed: 60
+        }
+    },
+
+    smorasaur: {
+        name: "Smorasaur",
+        types: ["Earth", "Dark"],
+        weight: 38,
+        height: 62,
+        baseStats: {
+            hp: 89,
+            energy: 79,
+            attack: 103,
+            defense: 118,
+            attackR: 55,
+            defenseR: 83,
+            speed: 88
+        }
+    },
+
+    steekey: {
+        name: "Steekey",
+        types: ["Toxic"],
+        weight: 7,
+        height: 25,
+        finalEvo: false,
+        baseStats: {
+            hp: 43,
+            energy: 62,
+            attack: 61,
+            defense: 61,
+            attackR: 55,
+            defenseR: 89,
+            speed: 70
+        }
+    },
+
+    clerimel: {
+        name: "Clerimel",
+        types: ["Toxic"],
+        weight: 24,
+        height: 54,
+        baseStats: {
+            hp: 74,
+            energy: 72,
+            attack: 83,
+            defense: 82,
+            attackR: 78,
+            defenseR: 103,
+            speed: 98
+        }
+    },
  
     duskit: {
         name: "Duskit",
@@ -6990,6 +7073,22 @@ var loomians = {
             attackR: 131,
             defenseR: 73,
             speed: 71
+        }
+    },
+
+    gorgamat: {
+        name: "Gorgamat",
+        types: ["Toxic", "Dark"],
+        weight: 242,
+        height: 102,
+        baseStats: {
+            hp: 158,
+            energy: 88,
+            attack: 118,
+            defense: 88,
+            attackR: 58,
+            defenseR: 87,
+            speed: 78
         }
     },
 
@@ -9964,6 +10063,18 @@ var moves = {
         contact: true,
     },
 
+    hyperBlitz: {
+        name: "Hyper Blitz",
+        power: 120,
+        energy: 85,
+        accuracy: 100,
+        type: "Earth",
+        mr: "Melee",
+        mr1: "Melee Attack",
+        mr2: "Melee Defense",
+        contact: true,
+    },
+
     tailSlap: {
         name: "Tail Slap",
         power: 40,
@@ -10850,6 +10961,19 @@ var moves = {
         mr2: "Melee Defense",
         contact: true,
         secondaryEffect: true,
+        bite: true
+    },
+
+    overconsume: {
+        name: "Overconsume",
+        power: 100,
+        energy: 30,
+        accuracy: 100,
+        type: "Toxic",
+        mr: "Melee",
+        mr1: "Melee Attack",
+        mr2: "Melee Defense",
+        contact: true,
         bite: true
     },
 
@@ -12455,6 +12579,15 @@ var moves = {
         mr: "Support"
     },
 
+    insist: {
+        name: "Insist",
+        power: 0,
+        energy: 50,
+        accuracy: "N/A",
+        type: "Simple",
+        mr: "Support"
+    },
+
     bananaSplit: {
         name: "Banana Split",
         power: 0,
@@ -12654,7 +12787,7 @@ var abilities = ["Ability Thief", "Ace", "Adorable", "Aggressive", "Ambush", "An
                  "Night Light", "Intensify", "Power Claw", "Medic", "Boneheaded", "Metallic", "Power Legs", "Merge", "Greed", "Energy-Feeding", "Gain-Feeding", "Self-Destruct", "Snowball",
                  "Snow Glider", "Recruit", "Veteran", "Spoils of War", "Sticky", "Stoked", "Electrify", "Cavernous", "Conditioned", "Black Heart", "Extended Reach", "High-Strung", "Dirt Dash",
                  "Earthmover", "Dust Devil", "Arctic", "Dead of Winter", "Soul Hoarder", "Brave Cub", "Elder Mane", "Shifty", "Solar Powered", "Extraterrestrial", "Noxious Razorback", "Virulent Hypnosis",
-                 "High Pressure", "Slick Scales", "Pugilist", "Detonate", "Packed Punch"];
+                 "High Pressure", "Slick Scales", "Pugilist", "Detonate", "Packed Punch", "Air Guard", "Locked In", "Toasty", "Charred Skin"];
 
 var typeModAbilities = {
     coursingVenom: {
@@ -12789,6 +12922,18 @@ var typeModAbilities = {
         powerMod: false
     },
 
+    toasty: {
+        name: "Toasty",
+        typeModifier: { type: "Ice", modifier: 0.5},
+        powerMod: false
+    },
+
+    charredSkin: {
+        name: "Charred Skin",
+        typeModifier: { type: "Fire", modifier: 0},
+        powerMod: false
+    },
+
     wholesome: {
         name: "Wholesome",
         typeModifier: { type: "Brawler", type2: "Mind", modifier: 0.5},
@@ -12920,4 +13065,4 @@ for (let loo in loomians) {
 
 var sets = [];
 
-var changelog = "Springpop Erspring added.";
+var changelog = "HW Loomians added.";
