@@ -4649,7 +4649,7 @@ function getMultiplier(loom1, loom2, move, movePower, moveEnergy, crit, repeat, 
         return [possibleDmg, possibleFoulDmg];
     }
 
-    dmg = (immuneClause == true ? 0 : Math.max(Math.floor(dmg * multi + multiDmg), 1));
+    dmg = (immuneClause == true ? (move.name == "Fusion Barrage" ? 0 + multiDmg : 0) : Math.max(Math.floor(dmg * multi + multiDmg), 1));
 
     return dmg + foulDmg;
 }
@@ -4947,7 +4947,16 @@ function energyBreakpoint(EC, EC2, EC3, EC4, moves) {
     let timesP = 0;
     let total = 0;
     for (i = 0; i < 4; i++) {
-        if (cost[i] > 0) total += cost[i] * times[i];
+        if (cost[i] > 0) {
+        	if (moves[i].name == "Overconsume" && times[i] > 1) {
+        		let consumeCost = cost[i];
+        		for (j = 0; j < times[i];  j++) {
+        			total += consumeCost;
+        			consumeCost = Math.round(consumeCost * 1.5);
+        		}
+        	} 
+        	else total += cost[i] * times[i];
+        }	
         if (moves[i].pivot) timesP += parseInt(times[i]);
     }
     if (total == 0) return 0;

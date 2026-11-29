@@ -10966,7 +10966,7 @@ var moves = {
 
     overconsume: {
         name: "Overconsume",
-        power: 100,
+        power: 110,
         energy: 30,
         accuracy: 100,
         type: "Toxic",
