@@ -496,11 +496,11 @@ function toggleDarkMode() {
 function load() {
     loadDropdowns();
     if (document.cookie != "") {
-        let seenChangelongCookie = getCookie("changelog2").substring(11);
+        let seenChangelongCookie = getCookie("changelog1").substring(11);
         let darkModeCookie = getCookie("darkMode").substring(9);
         if (seenChangelongCookie != "true") {
             alert(changelog);
-            document.cookie = "changelog2=true";
+            document.cookie = "changelog1=true";
         }
         if (darkModeCookie == "true") {
             darkMode.click();
@@ -562,8 +562,8 @@ function saveCookie() {
     let encoded = pako.deflate(json, { to: "string" });
     localStorage.setItem("setData", btoa(encoded));
 
-    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
-    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
+    document.cookie = "changelog1=true; expires=Mon, 1 Jan 2028 12:00:00 UTC";
+    document.cookie = "changelog2=true; expires=Mon, 1 Jan 2000 12:00:00 UTC";
 
     if (darkMode.checked) {
         document.cookie = "darkMode=true; expires=Mon, 1 Jan 2028 12:00:00 UTC"
@@ -836,9 +836,9 @@ $(".dmg").change(function() {
             moveGroupObj.children(".move-hits").children(".dart").show();
         }
         let loomi = $(this).closest(".loomian-info");
-        let moveHits = (loomi.find(".trait").val() == "Capoeira") ? (move.name == "Dart Burst" ? 10 : 5) : 3;
+        let moveHits = (loomi.find(".trait").val() == "Sharpshooter") ? (move.name == "Dart Burst" ? 10 : (move.name == "Winter's Fury" || move.name == "Repeating Tune") ? 3 : 5) : 3;
         moveGroupObj.children(".move-hits").val(moveHits + " hits");
-        if (move.name == "Pepper Burst" || move.name == "Double Beat" || move.name == "Rapid Fire" || move.name == "Double Whack" || move.name == "Double Sting" || move.name == "Metal Swipes" || move.name == "Ruthless Feast" || move.name == "Dual Frostblade" || move.name == "Double Swipe" || move.name == "Fusion Barrage") moveGroupObj.children(".move-hits").hide();
+        if (move.name == "Pepper Burst" || move.name == "Double Beat" || move.name == "Rapid Fire" || move.name == "Double Whack" || move.name == "Double Sting" || move.name == "Metal Swipes" || move.name == "Ruthless Feast" || move.name == "Dual Frostblade" || move.name == "Double Swipe" || move.name == "Fusion Barrage" || move.name == "Druidic Cleanse") moveGroupObj.children(".move-hits").hide();
     } else if (move.name == "Expert Onslaught" || move.name == "Stampede") {
         moveGroupObj.children(".move-hits").hide();
         moveGroupObj.children(".swarm").show();
@@ -2380,6 +2380,11 @@ function checkEnergy(moveOne1, moveTwo1, moveThree1, moveFour1, moveOne2, moveTw
             }
         }
     }
+    else if (ability1 == "Sharpshooter") {
+    	for (let i = 0; i < 4; i++) {
+            if (moves1[i].hits) movesEnergy1[i] = movesEnergy1[i] * 2;
+        }
+    }
     else if (ability1 == "Railgun") {
         for (let i = 0; i < 4; i++) {
             if (moves1[i].type == "Electric" && moves1[i].mr != "Support") {
@@ -2534,6 +2539,11 @@ function checkEnergy(moveOne1, moveTwo1, moveThree1, moveFour1, moveOne2, moveTw
             if (moves2[i].type == "Fire" && moves2[i].mr != "Support") {
                 movesEnergy2[i] = movesEnergy2[i] * 0.9;
             }
+        }
+    }
+    else if (ability2 == "Sharpshooter") {
+    	for (let i = 0; i < 4; i++) {
+            if (moves2[i].hits) movesEnergy2[i] = movesEnergy2[i] * 2;
         }
     }
     else if (ability2 == "Railgun") {
@@ -2698,6 +2708,11 @@ function checkEnergy(moveOne1, moveTwo1, moveThree1, moveFour1, moveOne2, moveTw
             if (moves3[i].type == "Fire" && moves3[i].mr != "Support") {
                 movesBPEnergy[i] = movesBPEnergy[i] * 0.9;
             }
+        }
+    }
+    else if (abilityBP == "Sharpshooter") {
+    	for (let i = 0; i < 4; i++) {
+            if (moves3[i].hits) movesBPEnergy[i] = movesBPEnergy[i] * 2;
         }
     }
     else if (abilityBP == "Railgun") {
@@ -3131,7 +3146,7 @@ function detailedReport() {
     } else atkDef = getTempAtkDef(second, move);
     if ((move.mr == "Melee" && myStatus == "burned" && !(adaptiveResult && adaptiveResult == "ranged")) ||
     	(move.mr == "Ranged" && myStatus == "freezing" && !(adaptiveResult && adaptiveResult == "melee")) ||
-    	((move.mr1 == "Speed" || move.name == "Tempest" || move.name == "Outburst") && !firstLoom.types.includes("Electric")) ||
+    	((move.mr1 == "Speed" || move.name == "Tempest" || move.name == "Outburst") && myStatus == "paralasis") ||
     	(move.name == "Ill Will" && myStatus != "healthy")) {
     	statStr = " " + myStatus.charAt(0).toUpperCase() + myStatus.slice(1);
     	if ((statStr == " Burned" && firstLoom.types.includes("Fire")) || ((statStr == " Poisoned" || statStr == " Diseased") && firstLoom.types.includes("Toxic")) || (statStr == " Paralasis" && firstLoom.types.includes("Electric")) || (statStr == " Freezing" && firstLoom.types.includes("Ice"))) statStr = "";
@@ -4611,7 +4626,7 @@ function getMultiplier(loom1, loom2, move, movePower, moveEnergy, crit, repeat, 
     if (move.hits && !hitConfirmer) {
         if (move.name == "Pepper Burst" || move.name == "Double Beat" || move.name == "Double Whack" || move.name == "Double Sting" || move.name == "Metal Swipes" || move.name == "Dual Frostblade" || move.name == "Double Swipe") hits = 2;
         if (move.name == "Rapid Fire" || move.name == "Ruthless Feast") hits = 3;
-        if (move.name == "Fusion Barrage") hits = 5;
+        if (move.name == "Fusion Barrage" || move.name == "Druidic Cleanse") hits = 5;
         if (move.name != "Fusion Barrage") {
         	for (let i = 0; i <= hits - 2; i++) {
             	multiHits.push(getMultiplier(loom1, loom2, move, movePower, moveEnergy, crit, repeat, hits, swarm, snowball, true, level, ul, second, detailed, false));
@@ -4634,7 +4649,7 @@ function getMultiplier(loom1, loom2, move, movePower, moveEnergy, crit, repeat, 
         if (move.hits) {
             if (move.name == "Pepper Burst" || move.name == "Double Beat" || move.name == "Double Whack" || move.name == "Double Sting" || move.name == "Metal Swipes" || move.name == "Dual Frostblade" || move.name == "Double Swipe") hits = 2;
             if (move.name == "Rapid Fire" || move.name == "Ruthless Feast") hits = 3;
-            if (move.name == "Fusion Barrage") hits = 5;
+            if (move.name == "Fusion Barrage" || move.name == "Druidic Cleanse") hits = 5;
         }
         for (let i = 0.85; i <= 1; i += 0.01) {
             let sum = 0;

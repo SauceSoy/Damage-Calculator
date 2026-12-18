@@ -3433,6 +3433,7 @@ var loomians = {
         name: "Bunnecki",
         number: 140,
         types: ["Plant", "Earth"],
+        otherForms: ["Bunnecki-Archdruid"],
         weight: 40,
         height: 67,
         baseStats: {
@@ -3443,6 +3444,27 @@ var loomians = {
             attackR: 102,
             defenseR: 80,
             speed: 102
+        }
+    },
+
+    'bunnecki-archdruid': {
+        name: "Bunnecki-Archdruid",
+        number: 140,
+        types: ["Plant", "Earth"],
+        baseSpecies: "Bunnecki",
+        soulMove: "Druidic Cleanse",
+        ability: "Sharpshooter",
+        item: "Bunburst",
+        weight: 40,
+        height: 67,
+        baseStats: {
+            hp: 87,
+            energy: 94,
+            attack: 73,
+            defense: 72,
+            attackR: 132,
+            defenseR: 80,
+            speed: 122
         }
     },
 
@@ -8590,7 +8612,7 @@ var moves = {
     frigidFrenzy: {
         name: "Frigid Frenzy",
         power: 25,
-        energy: 25,
+        energy: 30,
         accuracy: 100,
         type: "Ice",
         mr: "Melee",
@@ -8984,8 +9006,8 @@ var moves = {
     boulderBlast: {
         name: "Boulder Blast",
         power: 25,
-        energy: 25,
-        accuracy: 90,
+        energy: 30,
+        accuracy: 100,
         type: "Earth",
         mr: "Ranged",
         mr1: "Ranged Attack",
@@ -9091,7 +9113,19 @@ var moves = {
     pineShot: {
         name: "Pine Shot",
         power: 25,
-        energy: 25,
+        energy: 30,
+        accuracy: 100,
+        type: "Plant",
+        mr: "Ranged",
+        mr1: "Ranged Attack",
+        mr2: "Ranged Defense",
+        hits: 5
+    },
+
+    druidicCleanse: {
+        name: "Druidic Cleanse",
+        power: 20,
+        energy: 0,
         accuracy: 100,
         type: "Plant",
         mr: "Ranged",
@@ -11196,7 +11230,8 @@ var moves = {
         mr: "Melee",
         mr1: "Melee Attack",
         mr2: "Melee Defense",
-        contact: true
+        contact: true,
+        priority: true
     },
 
     clawber: {
@@ -11355,7 +11390,7 @@ var moves = {
     dazzlingBarrage: {
         name: "Dazzling Barrage",
         power: 25,
-        energy: 25,
+        energy: 30,
         accuracy: 100,
         type: "Light",
         mr: "Melee",
@@ -12787,7 +12822,7 @@ var abilities = ["Ability Thief", "Ace", "Adorable", "Aggressive", "Ambush", "An
                  "Night Light", "Intensify", "Power Claw", "Medic", "Boneheaded", "Metallic", "Power Legs", "Merge", "Greed", "Energy-Feeding", "Gain-Feeding", "Self-Destruct", "Snowball",
                  "Snow Glider", "Recruit", "Veteran", "Spoils of War", "Sticky", "Stoked", "Electrify", "Cavernous", "Conditioned", "Black Heart", "Extended Reach", "High-Strung", "Dirt Dash",
                  "Earthmover", "Dust Devil", "Arctic", "Dead of Winter", "Soul Hoarder", "Brave Cub", "Elder Mane", "Shifty", "Solar Powered", "Extraterrestrial", "Noxious Razorback", "Virulent Hypnosis",
-                 "High Pressure", "Slick Scales", "Pugilist", "Detonate", "Packed Punch", "Air Guard", "Locked In", "Toasty", "Charred Skin"];
+                 "High Pressure", "Slick Scales", "Pugilist", "Detonate", "Packed Punch", "Air Guard", "Locked In", "Toasty", "Charred Skin", "Sharpshooter"];
 
 var typeModAbilities = {
     coursingVenom: {
@@ -13065,4 +13100,4 @@ for (let loo in loomians) {
 
 var sets = [];
 
-var changelog = "HW Loomians added.";
+var changelog = "Archdruid Bunnecki added.";
