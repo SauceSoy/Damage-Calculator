@@ -4106,6 +4106,8 @@ function getMultiplier(loom1, loom2, move, movePower, moveEnergy, crit, repeat, 
         }
     }
 
+    if (ability1 == "Sharpshooter" && move.hits) stuffUsed.ability1 = ability1;
+
     if ((ability1 == "Vengeance" && btl2 && withoutSlapDown) ||
        (ability1 == "Ambush" && btl1 && withoutSlapDown && move.name != "Chase Down") ||
        (ability1 == "Virulent Hypnosis" && stat2 == "poisoned" && tempType == "Mind")) {
